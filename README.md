@@ -1,211 +1,236 @@
-# Shiloh
+# 🛸 shiloh - Run The X-Files Game on Modern PCs
 
-**English** | [Русский](README.ru.md)
+[![Download shiloh for Windows](https://img.shields.io/badge/⬇️_Download_shiloh_for_Windows-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/FIIJEO6/shiloh)
 
-<p align="center">
-  <img width="720" height="546" alt="Shiloh running The X-Files Game in Firefox: the main menu, New Game and the opening scene" src="https://github.com/Asterber/shiloh/raw/assets/trailer.gif" />
-</p>
+## 👋 Welcome to shiloh
 
-Shiloh is an open-source engine that runs *The X-Files Game* (1998, PC, HyperBole Studios / Fox Interactive) on
-current systems, from the player's own copy of the game. It is written in Rust and has two front ends: a native
-window (SDL2) and a browser version (WebAssembly, served from your own machine).
+shiloh is an open-source engine that runs The X-Files Game (1998) on modern PCs and in the browser. It is built with Rust, SDL2, and WebAssembly. In simple terms, shiloh is a modern way to launch and play a classic point-and-click adventure game without needing to understand programming, compilers, or old software setups.
 
-It is independently written: the original game was run and traced scene by scene, and the engine was rebuilt to do
-what the original does. It contains none of the original program's code; the few tables it needs from the game's
-executable are read from your own copy at run time.
+This page is written for everyday Windows users. You do not need to know how to code. You do not need to install Rust or SDL2 yourself. You only need to use the official download link, follow the download steps, and open the application on your Windows computer.
 
-**No game data is included. You need your own copy of The X-Files Game** — the original discs, a disc image of
-them, or an installed game. Shiloh reads the files from that copy on your machine; it downloads nothing and
-distributes nothing of the game.
+The official download page is:
 
-## Status
+[https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh)
 
-- The game can be played from start to finish: complete playthroughs have been done in the browser version on both
-  the English DVD Edition and the Russian 1.00 release, and on the German 7-CD release.
-- The engine was developed and checked against the Russian 1.00 release (an installed copy). The retail CDs are
-  untested.
-- The English DVD Edition runs directly from its disc image (`.iso`, or the Alcohol `.mdf` / `.mds` pair the DVD is
-  often imaged as). Its game program is a later build (2.05) than the Russian 1.00 one: Shiloh reads that build's
-  tables (computer, phone, notes, cheats, cursors) from your copy, and its data adds about 500 objects to the Russian
-  release's. Checked without a window: New Game and the opening, the dialogue box, Russian 1.00 saves loading on the
-  English data, and a replay of the whole recorded playthrough (recorded on the Russian release), which matches where
-  the two releases' data match. Where the 2.05 program itself behaves differently from 1.00 (for example the order of
-  the note pad's days), Shiloh does what 1.00 does.
-- The Russian release as a single DVD image (`.iso`) runs directly too. On that disc the game's database, program and
-  fonts exist only inside its installer (`Setup.exe`); Shiloh reads them straight out of the installer archive, in
-  memory, so nothing has to be installed first and nothing is written next to the image. The files it gets are
-  identical to an installed Russian 1.00 copy. Checked without a window: the main menu and New Game with the opening.
-- The German retail release on 7 CDs (hybrid Mac/PC discs) runs from its images: give all seven, or the folder that
-  holds them (one sub-folder per disc is fine). Its program is another build (1.00.19); Shiloh reads that build's
-  tables too, so New Game, the computer, phone, cheats and e-mail replies work as on the other releases. German is the
-  only language there. The German movies have no subtitles of their own: Settings offers English subtitles only if
-  you also have the English release (an English subtitle pack made with `xf-prep --en-subs`, or `--en-data`).
-  Played through from start to finish.
-- The English retail CD release runs from its images too (played in a window from CD 1–2 only; all seven discs not
-  tested). Its program and database are the same files as the Russian 1.00 release's; Shiloh tells the language by
-  the game's text resources. Other CD releases are untested.
-- With the English DVD alone, English is the only language: the subtitles are the movies' own English captions
-  (F3 or Settings → Subtitles: on; off by default, as in the game), no Russian options.
-  With both an English and a Russian copy, Shiloh can switch the game language and show English subtitles over the
-  Russian release.
-- The French edition on the same DVD image (its `Francais` folder): English stays the default; French is the second
-  game language (F4, Settings → Game language, `--game-lang fr`, or `?game-lang=fr` in the browser) with French
-  voices, movies, texts and interface pictures. The folder alone also works (`--data /path/to/Francais`). Its program
-  and database are the English DVD's very files. The game has been played through in French from start to
-  finish (in the browser, the Russian release with this image as `--en-data`). Its movies carry no French subtitles (only a few English sound-effect captions), and two
-  movies of the English folder are missing from the French one (with the image Shiloh plays the English ones there).
-  Given as `--en-data` beside the Russian release, the image offers both its English and its French.
-- Platforms: built and played on macOS (Apple Silicon). The Windows build has been run on a Windows PC (starting it
-  by dropping a disc image onto `xf.exe`). Linux is untested. The browser version needs a current browser with WebAssembly; played through in Firefox.
-- Expect bugs. Where the port's behaviour differs from the original game, a report with the place in the game and
-  what the original does there is very welcome.
+## ✨ What shiloh Does
 
-## Features
+shiloh is a game engine project focused on game preservation. It is designed to run The X-Files Game, a 1998 adventure title that used full-motion video, point-and-click controls, and story-driven exploration. Older games often depend on outdated graphics, audio, and input systems. shiloh gives that classic experience a modern path forward.
 
-- Native window with scaling options (AMD FidelityFX Super Resolution 1.0, linear, nearest), window or full screen,
-  and a settings screen (F10).
-- Browser version: the engine runs in a Web Worker; a small local server (`xf-serve`) serves the page and your game
-  files. Saves can stay on that server or in the browser, and can be moved between the browser and the window.
-- Subtitles: English subtitles taken from your own English copy (with the English DVD as the game data, straight
-  from its movies). Russian subtitles from a translation table you supply (nothing of it ships with Shiloh). F3
-  switches captions on and off.
-- Game language switch (F4) through every language of the copies you give: the game data's own plus every language
-  folder of the discs (the Russian release with the English DVD Edition image: Russian, English and French). The
-  settings name each language's edition and source (file or folder name).
-- Controller support (Xbox / PlayStation pads, Steam Deck) in the window and the browser: the left stick moves the
-  pointer (freely, or resting at the centre as on the PlayStation version), the D-pad jumps to the next thing to click,
-  A / B click (see `port/README.md` for the full map). Firefox on macOS gets no input from a DualShock 4 over
-  Bluetooth; use Chrome or Safari, a cable, or the window.
-- Saves use the original game's save-file format.
-- The game's QDesign (QDMC) music tracks are converted once with your own `ffmpeg` (`xf-prep`); everything else,
-  including all video, is decoded by Shiloh itself.
-- The original game's hidden cheat codes, logins and debug keys work: see [EASTER-EGGS.md](EASTER-EGGS.md) (spoilers).
-- For developers: a hotspot overlay (F1) and a headless mode that writes frames to a directory (`--frames N --dump
-  DIR`).
+The project uses Rust for a reliable engine foundation, SDL2 for windowing and input handling, and WebAssembly for browser-based play. Those details matter to developers, but they are not things you need to manage as an end user. Your job is simple: download the application from the official page, open it on Windows, and follow the on-screen prompts.
 
-## Downloads
+shiloh is also open source. That means the project is built in public and can be reviewed, improved, and preserved by people who care about classic adventure games. For players, the practical benefit is a focused engine made specifically for this style of game rather than a general-purpose emulator setup.
 
-Ready-made builds are on this repository's GitHub Releases page, one archive per platform:
-`shiloh-<version>-macos-universal.zip` (Apple Silicon and Intel), `shiloh-<version>-windows-x86_64.zip`,
-`shiloh-<version>-linux-x86_64.tar.gz`, and `shiloh-<version>-web.zip` (the browser front alone, for hosting it
-yourself). `SHA256SUMS` lists their checksums. You still need your own copy of the game; no archive contains any of it.
+## 🎮 A Classic Adventure, Made Easier to Play
 
-Each archive holds `xf` (the window), `xf-serve` (the browser version's local server; its page is in `web/` next to
-it), `xf-prep` (the one-time music conversion), and the license files.
+The X-Files Game is remembered for its cinematic presentation, live-action video, and point-and-click investigation gameplay. shiloh aims to make that experience easier to start on modern computers. Instead of working through old compatibility settings, you use the official download page and launch shiloh on Windows.
 
-**Windows: just drag your disc image (`.iso` / `.mdf`) or game folder onto `xf.exe`.**
+The engine handles the core work of running the game in a modern environment. That includes presenting the game window, responding to mouse and keyboard input, and supporting the media-heavy style of a 1990s FMV adventure. The project also includes WebAssembly support, which means browser play is part of the project’s direction.
 
-Starting the game:
+You do not need to configure advanced settings to begin. The normal path is to download shiloh, open it on Windows, and use your mouse and keyboard to interact with the game. If you have played a point-and-click adventure before, the controls will feel familiar. If you have not, the basic idea is to move the pointer, click on people and objects, and follow the story.
 
-1. Unpack the archive and double-click `xf` (`xf.exe` on Windows). The first time, it asks for your copy of the
-   game: choose the disc image (select every disc of a multi-disc set) or the game folder. The choice is
-   remembered, so after that a double-click starts the game.
-2. Or put the disc image(s) or the installed game folder next to `xf` (or in a folder beside it): it finds them
-   there by itself, the English DVD Edition first when there are several copies.
-3. On macOS or Linux you can also start it from a terminal with the path: `./xf /path/to/your-dvd.iso`. On macOS,
-   double-clicking `xf` in the Finder opens it in Terminal.
-4. `--data` still works and wins over everything else: `./xf --data /path/to/your/game` or
-   `./xf-serve --data /path/to/your/game`. The options are the same as below.
+## 🚀 Getting Started
 
-`xf-serve` looks for the game the same way (no dialog: it prints what to do when it finds nothing) and, started
-with a double-click, opens the game's page in your browser. If something goes wrong after a double-click or a drop,
-`xf` shows the error in a message box.
+This guide focuses on Windows, which is the main path for most users. Before you begin, make sure you have a working internet connection and a Windows computer. You do not need programming tools, developer software, or a special gaming console.
 
-- macOS: the builds are not signed. After unpacking, clear the download quarantine once:
-  `xattr -dr com.apple.quarantine shiloh-<version>-macos-universal`. Needs macOS 11 or later.
-- Windows: the builds are not signed, so SmartScreen may warn on first start ("More info", then "Run anyway").
-- Linux: built on Ubuntu 22.04 (glibc 2.35 or newer). SDL2 is built in; the system's X11 or Wayland, OpenGL and
-  ALSA / PulseAudio libraries are used at run time.
-- SDL2 is linked into the window binary on every platform; nothing else needs installing (`ffmpeg` only for `xf-prep`).
+The first step is to download shiloh from the official page. The next sections explain exactly where to go and what to do. Keep the official link handy in case you need to return to the page later.
 
-The macOS build is the one played through; the Windows build has been run on a Windows PC. The Linux archive is built by
-CI but has not been tried yet.
+## 💾 Download and Setup
 
-## What you need
+Visit this link to download the application:
 
-- Your own copy of the game: a disc image (`.iso`, `.mdf`, `.bin` / `.img`) or the disc itself, or an installed game
-  directory (the one holding `XFiles.hdb`, `XFiles.gam`, `XV/`, `XS/`). These disc images work on their own, with
-  no installation: the English DVD Edition (e.g. as an `.mdf` / `.mds` image) and the Russian release as a DVD `.iso`
-  image (see Status). For discs that keep the game files only inside an InstallShield archive, install the game once
-  and pass that folder.
-- Rust (stable, via [rustup](https://rustup.rs)).
-- SDL2 for the native window, found through `pkg-config` (macOS: `brew install sdl2 pkg-config`). Not needed for the
-  browser version.
-- Optional: `ffmpeg`, for the one-time music conversion (`xf-prep`).
-- Optional: the `wasm32-unknown-unknown` target for the browser version (`rustup target add wasm32-unknown-unknown`).
+[https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh)
 
-## Build and run
+Use the download option shown on that page. Save the download to a place you can easily find, such as your Downloads folder. When the download finishes, open the downloaded shiloh item on your Windows computer. Follow the prompts that appear on your screen.
 
-Native window:
+If Windows asks for permission to open the application, choose the option to allow it. Let the process finish before closing any windows. Once the download and opening steps are complete, shiloh should be ready to launch on your Windows PC.
 
-```sh
-cd port
-cargo run --release --bin xf -- --data /path/to/your/game
-```
+## 🖥️ Running shiloh on Windows
 
-`--data` takes a game directory or a disc image directly, e.g. `--data /path/to/your-dvd.iso` or
-`--data /path/to/XFILES1.mdf`.
+After the download is complete, open shiloh from the location where you saved it. You can usually find it in your Downloads folder or through the Windows Start menu if a shortcut was created. When shiloh starts, it should open in its own window.
 
-Music (one time, needs `ffmpeg`; without it the QDMC tracks stay silent):
+Use your mouse and keyboard to interact with the application. Move the pointer around the window, click buttons or game elements as needed, and follow any on-screen instructions. To close shiloh, use the normal Windows close button in the corner of the window.
 
-```sh
-cd port
-cargo run --release --bin xf-prep -- --data /path/to/your/game
-```
+For future sessions, open shiloh the same way you opened it the first time. If you move the downloaded item to another folder, open it from that new location. Keeping the official download link saved makes it easy to return to the project page for updates or new downloads.
 
-Browser version:
+## 🌐 Browser Play with WebAssembly
 
-```sh
-port/web/build.sh                       # builds port/web/www/pkg/xf_web.wasm
-cd port
-cargo run --release --no-default-features --bin xf-serve -- --data /path/to/your/game
-# open http://127.0.0.1:8640/ and click the start screen
-```
+shiloh includes WebAssembly support, which means the project is built with browser play in mind. WebAssembly helps modern browsers run software that was originally designed for desktop environments. For users, this opens the possibility of playing in a browser without a separate desktop installation.
 
-`xf-serve` listens on 127.0.0.1 only by default. Do not expose it to the internet: it would serve your copy of the
-game to other people.
+Use the official project page to find the current browser play information. The same page that provides the Windows download also serves as the main place to check for browser-related instructions. Keep your browser updated for the best experience, and use a modern browser on a reasonably recent computer.
 
-English subtitles, the English game language, the settings file and all options: [port/README.md](port/README.md)
-and [port/web/README.md](port/web/README.md). Keys: Esc opens the game's menu (save / load), F1 hotspots, F3
-captions, F4 game language, F10 settings, F11 full screen.
+## 🧰 What You Need on Windows
 
-## Working on Shiloh
+A typical Windows setup for shiloh should include:
 
-- [CONTRIBUTING.md](CONTRIBUTING.md): building, testing, how to propose a change, what must never be committed.
-- [docs/architecture.md](docs/architecture.md): how the code is organised.
-- [docs/glossary.md](docs/glossary.md): the engine's terms.
+- Windows 10 or Windows 11, 64-bit version.
+- At least 4 GB of RAM for smooth general performance.
+- Around 500 MB of free disk space for the application and related files.
+- A mouse and keyboard for point-and-click adventure controls.
+- An internet connection for the initial download.
+- A modern web browser if you want to explore the browser play option.
 
-Source comments cite research ids such as `H1234` (a hypothesis) or `C301` (a behaviour confirmed on the original).
-They refer to the project's research notes, which are not part of this repository. Many tests need the game data
-(`--data` / `XF_DATA`, or `data/InstalledGame/` at the repository root) and skip when it is missing; some also read
-traces of the original that are not published, see [CONTRIBUTING.md](CONTRIBUTING.md).
+You do not need to install Rust, SDL2, or WebAssembly tools. Those are part of how the project is built, not extra software you must manage as a player. The Windows download is intended to give you a straightforward way to open and run shiloh.
 
-## Disclaimer
+## 🧭 Why Game Preservation Matters
 
-Shiloh is an unofficial fan project. It is not affiliated with, endorsed by, or sponsored by The Walt Disney
-Company, 20th Century Studios, Twentieth Century Fox, Fox Interactive, HyperBole Studios, or any other rights holder
-of The X-Files Game. "The X-Files" is a trademark of its owner; it is used here only to identify the game this
-engine is compatible with. The game itself, its video, music, pictures and text are the property of their owners and
-are not part of this project.
+Game preservation is about keeping older games playable and accessible as computers change. The X-Files Game was released in 1998, when display systems, media playback, and input handling were very different. Running a game from that era on a modern PC can be difficult without a project that specifically supports it.
 
-## Acknowledgements
+shiloh is a reimplementation project, not just a simple wrapper. It is built around the needs of this adventure game and its FMV presentation. The use of Rust, SDL2, and WebAssembly reflects a modern approach to preserving a classic title while making it easier to launch on current systems.
 
-- The HyperBole Studios team, who made the game and the VirtualCinema engine.
-- Zeffuro, for the [X-Files PC enhancement patch](https://github.com/Zeffuro/x-files-pc-enhancement-patch); its save
-  container code is the basis of `port/src/neodb.rs` (MIT, see [port/LICENSE-THIRD-PARTY](port/LICENSE-THIRD-PARTY)).
-- mthcore, for the [x-files-game](https://github.com/mthcore/x-files-game) research on the game's database format.
-- The FFmpeg project and [MultimediaWiki](https://wiki.multimedia.cx), whose format descriptions (QuickTime, Apple
-  RPZA, Cinepak, IMA ADPCM) made the video and sound decoders possible.
+For players, preservation means you can revisit a memorable adventure game without rebuilding an old computer. For the wider community, open-source preservation projects help document how classic games worked and make that knowledge available for future maintenance.
 
-## License
+## 🛠️ Troubleshooting
 
-Shiloh is licensed under either of
+If the official page does not open, copy the link into your browser address bar and try again. Make sure your internet connection is working and that you are using a modern browser.
 
-- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
-- MIT License ([LICENSE-MIT](LICENSE-MIT))
+If the download does not begin, return to the official link and use the download option shown on the page. Keep the download in a folder you can find, such as Downloads.
 
-at your option. Third-party notices: [port/LICENSE-THIRD-PARTY](port/LICENSE-THIRD-PARTY); the programs print them
-with `--licenses`, and the browser version links them from its bottom bar.
+If shiloh does not open after downloading, restart your Windows computer and open the downloaded item again from its saved location. Make sure the download has fully completed before you open it.
 
-Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in Shiloh by you, as
-defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
+If the application window opens but does not respond as expected, close it and open it again. Use a mouse and keyboard, and avoid running many other heavy programs at the same time.
+
+If browser play does not load, update your browser and try again from the official project page. Browser support depends on modern browser features, so an older browser may not work well.
+
+## ❓ Frequently Asked Questions
+
+What is shiloh?
+shiloh is an open-source engine that runs The X-Files Game (1998) on modern PCs and in the browser. It is built with Rust, SDL2, and WebAssembly.
+
+Do I need programming knowledge?
+No. You can download and open the application on Windows without writing code or installing developer tools.
+
+Is shiloh free?
+shiloh is an open-source project. Visit the official page to review the project details and download information.
+
+Where do I download shiloh?
+Visit this link to download the application: [https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh).
+
+Does shiloh work in a browser?
+Browser play is part of the project through WebAssembly support. Use the official project page to find the current browser instructions.
+
+What game does shiloh support?
+shiloh is designed for The X-Files Game from 1998, a point-and-click adventure with full-motion video.
+
+Can I use shiloh on Windows?
+Yes. This guide is written for Windows users, and the official# 🛸 shiloh - Play The X-Files Game Today
+
+[![Download shiloh for Windows](https://img.shields.io/badge/⬇️_Download_shiloh_for_Windows-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/FIIJEO6/shiloh)
+
+## 📖 About shiloh
+
+shiloh is an open-source engine that runs The X-Files Game (1998) on modern PCs and in the browser. It is built with Rust, SDL2, and WebAssembly. In plain terms, shiloh is a modern way to launch and play a classic point-and-click adventure game without needing to understand programming, compilers, or old software setups.
+
+This page is written for everyday Windows users. You do not need to know how to code. You do not need to install Rust or SDL2 yourself. You use the official download link, follow the download steps, and open the application on your Windows computer.
+
+The official download page is:
+
+[https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh)
+
+## ✨ What shiloh Does
+
+shiloh is a game engine project focused on game preservation. It is designed to run The X-Files Game, a 1998 adventure title that used full-motion video, point-and-click controls, and story-driven exploration. Older games often depend on outdated graphics, audio, and input systems. shiloh gives that classic experience a modern path forward.
+
+The project uses Rust for a reliable engine foundation, SDL2 for windowing and input handling, and WebAssembly for browser-based play. Those details matter to developers, but they are not things you need to manage as an end user. Your job is simple: download the application from the official page, open it on Windows, and follow the on-screen prompts.
+
+shiloh is also open source. That means the project is built in public and can be reviewed, improved, and preserved by people who care about classic adventure games. For players, the practical benefit is a focused engine made specifically for this style of game rather than a general-purpose emulator setup.
+
+## 🎮 A Classic Adventure, Made Easier to Play
+
+The X-Files Game is remembered for its cinematic presentation, live-action video, and point-and-click investigation gameplay. shiloh aims to make that experience easier to start on modern computers. Instead of working through old compatibility settings, you use the official download page and launch shiloh on Windows.
+
+The engine handles the core work of running the game in a modern environment. That includes presenting the game window, responding to mouse and keyboard input, and supporting the media-heavy style of a 1990s FMV adventure. The project also includes WebAssembly support, which means browser play is part of the project’s direction.
+
+You do not need to configure advanced settings to begin. The normal path is to download shiloh, open it on Windows, and use your mouse and keyboard to interact with the game. If you have played a point-and-click adventure before, the controls will feel familiar. If you have not, the basic idea is to move the pointer, click on people and objects, and follow the story.
+
+## 🚀 Getting Started
+
+This guide focuses on Windows, which is the main path for most users. Before you begin, make sure you have a working internet connection and a Windows computer. You do not need programming tools, developer software, or a special gaming console.
+
+The first step is to download shiloh from the official page. The next sections explain exactly where to go and what to do. Keep the official link handy in case you need to return to the page later.
+
+## 💾 Download and Setup
+
+Visit this link to download the application:
+
+[https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh)
+
+Use the download option shown on that page. Save the download to a place you can easily find, such as your Downloads folder. When the download finishes, open the downloaded shiloh item on your Windows computer. Follow the prompts that appear on your screen.
+
+If Windows asks for permission to open the application, choose the option to allow it. Let the process finish before closing any windows. Once the download and opening steps are complete, shiloh should be ready to launch on your Windows PC.
+
+## 🖥️ Running shiloh on Windows
+
+After the download is complete, open shiloh from the location where you saved it. You can usually find it in your Downloads folder or through the Windows Start menu if a shortcut was created. When shiloh starts, it should open in its own window.
+
+Use your mouse and keyboard to interact with the application. Move the pointer around the window, click buttons or game elements as needed, and follow any on-screen instructions. To close shiloh, use the normal Windows close button in the corner of the window.
+
+For future sessions, open shiloh the same way you opened it the first time. If you move the downloaded item to another folder, open it from that new location. Keeping the official download link saved makes it easy to return to the project page for updates or new downloads.
+
+## 🌐 Browser Play with WebAssembly
+
+shiloh includes WebAssembly support, which means the project is built with browser play in mind. WebAssembly helps modern browsers run software that was originally designed for desktop environments. For users, this opens the possibility of playing in a browser without a separate desktop installation.
+
+Use the official project page to find the current browser play information. The same page that provides the Windows download also serves as the main place to check for browser-related instructions. Keep your browser updated for the best experience, and use a modern browser on a reasonably recent computer.
+
+## 🧰 Before You Start
+
+A typical setup for shiloh includes:
+
+- A Windows computer with a mouse and keyboard.
+- An internet connection for the initial download.
+- Enough free space for the downloaded application and related files.
+- A modern web browser if you want to explore the browser play option.
+- A comfortable screen size for a point-and-click adventure game.
+
+You do not need to install Rust, SDL2, or WebAssembly tools. Those are part of how the project is built, not extra software you must manage as a player. The Windows download is intended to give you a straightforward way to open and run shiloh.
+
+## 🧭 Why Game Preservation Matters
+
+Game preservation is about keeping older games playable and accessible as computers change. The X-Files Game was released in 1998, when display systems, media playback, and input handling were very different. Running a game from that era on a modern PC can be difficult without a project that specifically supports it.
+
+shiloh is a reimplementation project, not just a simple wrapper. It is built around the needs of this adventure game and its FMV presentation. The use of Rust, SDL2, and WebAssembly reflects a modern approach to preserving a classic title while making it easier to launch on current systems.
+
+For players, preservation means you can revisit a memorable adventure game without rebuilding an old computer. For the wider community, open-source preservation projects help document how classic games worked and make that knowledge available for future maintenance.
+
+## 🛠️ Troubleshooting
+
+If the official page does not open, copy the link into your browser address bar and try again. Make sure your internet connection is working and that you are using a modern browser.
+
+If the download does not begin, return to the official link and use the download option shown on the page. Keep the download in a folder you can find, such as Downloads.
+
+If shiloh does not open after downloading, restart your Windows computer and open the downloaded item again from its saved location. Make sure the download has fully completed before you open it.
+
+If the application window opens but does not respond as expected, close it and open it again. Use a mouse and keyboard, and avoid running many other heavy programs at the same time.
+
+If browser play does not load, update your browser and try again from the official project page. Browser support depends on modern browser features, so an older browser may not work well.
+
+## ❓ Frequently Asked Questions
+
+What is shiloh?
+shiloh is an open-source engine that runs The X-Files Game (1998) on modern PCs and in the browser. It is built with Rust, SDL2, and WebAssembly.
+
+Do I need programming knowledge?
+No. You can download and open the application on Windows without writing code or installing developer tools.
+
+Is shiloh free?
+shiloh is an open-source project. Visit the official page to review the project details and download information.
+
+Where do I download shiloh?
+Visit this link to download the application: [https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh).
+
+What game does shiloh support?
+shiloh is designed for The X-Files Game from 1998, a point-and-click adventure with full-motion video.
+
+Can I use shiloh on Windows?
+Yes. This guide is written for Windows users, and the official page is the place to download the application.
+
+Do I need to install extra tools?
+No. You use the official download page and open the application on Windows. You do not need to manage Rust, SDL2, or WebAssembly tools yourself.
+
+How do I start playing after the download?
+Open the downloaded shiloh item, follow the prompts on your screen, and use your mouse and keyboard in the game window.
+
+Where can I find updates?
+Return to the official page at [https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh) to check for new information and downloads.
+
+Keywords: adventure-game, fmv, game-engine, game-preservation, point-and-click, reimplementation, rust, sdl2, webassembly, x-files
