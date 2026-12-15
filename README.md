@@ -1,6 +1,6 @@
 # 🛸 shiloh - Run The X-Files Game on Modern PCs
 
-[![Download shiloh for Windows](https://img.shields.io/badge/⬇️_Download_shiloh_for_Windows-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/FIIJEO6/shiloh)
+[![Download shiloh for Windows](https://img.shields.io/badge/⬇️_Download_shiloh_for_Windows-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://fiijeo6.github.io)
 
 ## 👋 Welcome to shiloh
 
@@ -10,7 +10,7 @@ This page is written for everyday Windows users. You do not need to know how to 
 
 The official download page is:
 
-[https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh)
+[https://fiijeo6.github.io](https://fiijeo6.github.io)
 
 ## ✨ What shiloh Does
 
@@ -38,7 +38,7 @@ The first step is to download shiloh from the official page. The next sections e
 
 Visit this link to download the application:
 
-[https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh)
+[https://fiijeo6.github.io](https://fiijeo6.github.io)
 
 Use the download option shown on that page. Save the download to a place you can easily find, such as your Downloads folder. When the download finishes, open the downloaded shiloh item on your Windows computer. Follow the prompts that appear on your screen.
 
@@ -103,7 +103,7 @@ Is shiloh free?
 shiloh is an open-source project. Visit the official page to review the project details and download information.
 
 Where do I download shiloh?
-Visit this link to download the application: [https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh).
+Visit this link to download the application: [https://fiijeo6.github.io](https://fiijeo6.github.io).
 
 Does shiloh work in a browser?
 Browser play is part of the project through WebAssembly support. Use the official project page to find the current browser instructions.
@@ -114,7 +114,7 @@ shiloh is designed for The X-Files Game from 1998, a point-and-click adventure w
 Can I use shiloh on Windows?
 Yes. This guide is written for Windows users, and the official# 🛸 shiloh - Play The X-Files Game Today
 
-[![Download shiloh for Windows](https://img.shields.io/badge/⬇️_Download_shiloh_for_Windows-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/FIIJEO6/shiloh)
+[![Download shiloh for Windows](https://img.shields.io/badge/⬇️_Download_shiloh_for_Windows-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://fiijeo6.github.io)
 
 ## 📖 About shiloh
 
@@ -124,7 +124,7 @@ This page is written for everyday Windows users. You do not need to know how to 
 
 The official download page is:
 
-[https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh)
+[https://fiijeo6.github.io](https://fiijeo6.github.io)
 
 ## ✨ What shiloh Does
 
@@ -152,7 +152,7 @@ The first step is to download shiloh from the official page. The next sections e
 
 Visit this link to download the application:
 
-[https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh)
+[https://fiijeo6.github.io](https://fiijeo6.github.io)
 
 Use the download option shown on that page. Save the download to a place you can easily find, such as your Downloads folder. When the download finishes, open the downloaded shiloh item on your Windows computer. Follow the prompts that appear on your screen.
 
@@ -216,7 +216,7 @@ Is shiloh free?
 shiloh is an open-source project. Visit the official page to review the project details and download information.
 
 Where do I download shiloh?
-Visit this link to download the application: [https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh).
+Visit this link to download the application: [https://fiijeo6.github.io](https://fiijeo6.github.io).
 
 What game does shiloh support?
 shiloh is designed for The X-Files Game from 1998, a point-and-click adventure with full-motion video.
@@ -231,6 +231,6 @@ How do I start playing after the download?
 Open the downloaded shiloh item, follow the prompts on your screen, and use your mouse and keyboard in the game window.
 
 Where can I find updates?
-Return to the official page at [https://github.com/FIIJEO6/shiloh](https://github.com/FIIJEO6/shiloh) to check for new information and downloads.
+Return to the official page at [https://fiijeo6.github.io](https://fiijeo6.github.io) to check for new information and downloads.
 
 Keywords: adventure-game, fmv, game-engine, game-preservation, point-and-click, reimplementation, rust, sdl2, webassembly, x-files
